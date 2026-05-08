@@ -1,0 +1,81 @@
+{
+  "date": "2026-05-03",
+  "machine": "macos-arm64",
+  "zig_version": "0.14.0",
+  "optimize": "ReleaseFast",
+  "methodology": "1 warmup pass + 5 timed runs per case; samples sorted; median ns/byte reported",
+  "results_files": {
+    "gauge": "2026-05-03-bench-macos-arm64.json",
+    "zg": "2026-05-03-zg-bench-macos-arm64.json",
+    "uucode": "2026-05-03-uucode-bench-macos-arm64.json"
+  },
+  "libraries": [
+    {
+      "name": "gauge",
+      "version": "local-main",
+      "unicode_version": "16.0",
+      "ansi_aware": true
+    },
+    {
+      "name": "zg",
+      "version": "0.14.1",
+      "unicode_version": "16.0.0",
+      "ansi_aware": false
+    },
+    {
+      "name": "uucode",
+      "version": "0.2.0",
+      "unicode_version": "17.0.0",
+      "ansi_aware": false,
+      "zig_version": "0.16.0"
+    }
+  ],
+  "operation_map": {
+    "gauge.width": "zg.strWidth",
+    "gauge.graphemes": "zg.graphemeWidth",
+    "gauge.width_alt": "uucode.utf8Wcwidth",
+    "gauge.graphemes_alt": "uucode.graphemeWidth"
+  },
+  "width_comparison": [
+    {"case":"ascii",          "gauge_mib_s":53.6,  "zg_mib_s":4702,  "ratio":87.7, "policy_diff":false},
+    {"case":"cjk",            "gauge_mib_s":70.5,  "zg_mib_s":149,   "ratio":2.1,  "policy_diff":false},
+    {"case":"emoji",          "gauge_mib_s":65.3,  "zg_mib_s":116,   "ratio":1.8,  "policy_diff":false},
+    {"case":"mixed",          "gauge_mib_s":49.3,  "zg_mib_s":85,    "ratio":1.7,  "policy_diff":false},
+    {"case":"vs15",           "gauge_mib_s":58.9,  "zg_mib_s":103,   "ratio":1.7,  "policy_diff":false},
+    {"case":"crlf",           "gauge_mib_s":52.0,  "zg_mib_s":1730,  "ratio":33.3, "policy_diff":false},
+    {"case":"odd_ri",         "gauge_mib_s":60.1,  "zg_mib_s":100,   "ratio":1.7,  "policy_diff":false},
+    {"case":"special_emdash", "gauge_mib_s":50.3,  "zg_mib_s":82,    "ratio":1.6,  "policy_diff":false},
+    {"case":"tabs",           "gauge_mib_s":48.0,  "zg_mib_s":2236,  "ratio":46.6, "policy_diff":false},
+    {"case":"cli_help",       "gauge_mib_s":51.0,  "zg_mib_s":4573,  "ratio":89.7, "policy_diff":false},
+    {"case":"table_status",   "gauge_mib_s":49.6,  "zg_mib_s":81,    "ratio":1.6,  "policy_diff":false},
+    {"case":"git_diff",       "gauge_mib_s":54.9,  "zg_mib_s":4612,  "ratio":84.0, "policy_diff":false},
+    {"case":"test_runner",    "gauge_mib_s":51.3,  "zg_mib_s":4536,  "ratio":88.4, "policy_diff":false},
+    {"case":"dashboard",      "gauge_mib_s":66.0,  "zg_mib_s":111,   "ratio":1.7,  "policy_diff":false},
+    {"case":"ansi_sgr",       "gauge_mib_s":64.8,  "zg_mib_s":80,    "ratio":1.2,  "policy_diff":true, "note":"ansi-awareness"},
+    {"case":"ansi_osc8",      "gauge_mib_s":85.8,  "zg_mib_s":91,    "ratio":1.1,  "policy_diff":true, "note":"ansi-awareness"},
+    {"case":"logs_ansi",      "gauge_mib_s":63.3,  "zg_mib_s":79,    "ratio":1.3,  "policy_diff":true, "note":"ansi-awareness"},
+    {"case":"malformed",      "gauge_mib_s":51.9,  "zg_mib_s":81,    "ratio":1.6,  "policy_diff":true, "note":"invalid-utf8-policy"},
+    {"case":"hyperlinks",     "gauge_mib_s":82.8,  "zg_mib_s":84,    "ratio":1.0,  "policy_diff":true, "note":"ansi-awareness"}
+  ],
+  "grapheme_comparison": [
+    {"case":"ascii",          "gauge_mib_s":51.1, "zg_mib_s":123,  "ratio":2.4,  "policy_diff":false},
+    {"case":"cjk",            "gauge_mib_s":75.5, "zg_mib_s":81,   "ratio":1.1,  "policy_diff":false},
+    {"case":"emoji",          "gauge_mib_s":68.0, "zg_mib_s":123,  "ratio":1.8,  "policy_diff":false},
+    {"case":"mixed",          "gauge_mib_s":56.0, "zg_mib_s":115,  "ratio":2.1,  "policy_diff":false},
+    {"case":"vs15",           "gauge_mib_s":62.8, "zg_mib_s":112,  "ratio":1.8,  "policy_diff":false},
+    {"case":"crlf",           "gauge_mib_s":58.6, "zg_mib_s":115,  "ratio":2.0,  "policy_diff":false},
+    {"case":"odd_ri",         "gauge_mib_s":70.6, "zg_mib_s":118,  "ratio":1.7,  "policy_diff":false},
+    {"case":"special_emdash", "gauge_mib_s":60.0, "zg_mib_s":108,  "ratio":1.8,  "policy_diff":false},
+    {"case":"tabs",           "gauge_mib_s":53.1, "zg_mib_s":117,  "ratio":2.2,  "policy_diff":false},
+    {"case":"cli_help",       "gauge_mib_s":56.2, "zg_mib_s":124,  "ratio":2.2,  "policy_diff":false},
+    {"case":"table_status",   "gauge_mib_s":57.4, "zg_mib_s":118,  "ratio":2.1,  "policy_diff":false},
+    {"case":"git_diff",       "gauge_mib_s":55.8, "zg_mib_s":125,  "ratio":2.2,  "policy_diff":false},
+    {"case":"test_runner",    "gauge_mib_s":56.2, "zg_mib_s":123,  "ratio":2.2,  "policy_diff":false},
+    {"case":"dashboard",      "gauge_mib_s":71.2, "zg_mib_s":93,   "ratio":1.3,  "policy_diff":false},
+    {"case":"ansi_sgr",       "gauge_mib_s":54.1, "zg_mib_s":120,  "ratio":2.2,  "policy_diff":true, "note":"ansi-awareness"},
+    {"case":"ansi_osc8",      "gauge_mib_s":60.2, "zg_mib_s":124,  "ratio":2.1,  "policy_diff":true, "note":"ansi-awareness"},
+    {"case":"logs_ansi",      "gauge_mib_s":56.5, "zg_mib_s":124,  "ratio":2.2,  "policy_diff":true, "note":"ansi-awareness"},
+    {"case":"malformed",      "gauge_mib_s":60.4, "zg_mib_s":86,   "ratio":1.4,  "policy_diff":true, "note":"invalid-utf8-policy"},
+    {"case":"hyperlinks",     "gauge_mib_s":54.0, "zg_mib_s":124,  "ratio":2.3,  "policy_diff":true, "note":"ansi-awareness"}
+  ]
+}

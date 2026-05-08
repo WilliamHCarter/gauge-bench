@@ -1,0 +1,5 @@
+Status: 😀 😃 😄
+People: 👋🏽 👨‍👩‍👧 👩‍🚀 👨‍💻
+Flags: 🇺🇸 🇫🇷 🇯🇵 🇰🇷
+Presentation: ❤️ ♥︎ ⭐️
+Mixed text with emoji markers should keep columns stable.

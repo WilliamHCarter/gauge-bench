@@ -1,0 +1,5 @@
+Open ]8;;https://example.com/docs\\Gauge Docs]8;;\\ for measurement notes.
+Open ]8;;file:///repo/atelier/gauge/src/root.zig\\src/root.zig]8;;\\ for exports.
+Open ]8;;https://example.com/emoji\\emoji 👨‍👩‍👧 examples]8;;\\ for cluster tests.
+
+Visible labels should determine width. URLs inside OSC 8 payloads should not.

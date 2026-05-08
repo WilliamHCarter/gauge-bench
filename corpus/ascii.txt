@@ -1,0 +1,10 @@
+Gauge measures text for fixed-width terminal layout.
+This corpus is plain ASCII, mostly words, punctuation, and newlines.
+It should represent command output, help text, and logs without styling.
+
+Usage:
+  gauge width <input>
+  gauge wrap --cols 40 <input>
+
+The quick brown fox jumps over the lazy dog.
+0123456789 abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ

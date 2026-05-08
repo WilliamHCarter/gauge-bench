@@ -1,0 +1,17 @@
+1/57 root.test_0...OK
+2/57 width.test.codepointWidth: ASCII printable...OK
+3/57 width.test.codepointWidth: CJK Unified Ideographs...OK
+4/57 width.test.width: ANSI OSC hyperlink is ignored...OK
+5/57 grapheme.test.graphemes: emoji ZWJ sequence is one cluster...OK
+6/57 grapheme.test.graphemes: skin tone modifier stays with base emoji...OK
+7/57 grapheme.test.graphemes: VS-16 makes narrow pictographic wide...OK
+8/57 grapheme.test.conformance: GraphemeBreakTest.txt (Unicode 16.0)...OK
+9/57 text.test.wrap: keeps grapheme clusters intact...OK
+10/57 text.test.wrap: ignores ANSI width...OK
+All 57 tests passed.
+
+Benchmark smoke:
+  width ascii        49.7 MiB/s
+  width cjk          74.2 MiB/s
+  width emoji        59.8 MiB/s
+  wrap ansi_osc8     87.5 MiB/s

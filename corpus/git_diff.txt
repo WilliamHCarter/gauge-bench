@@ -1,0 +1,19 @@
+[1mdiff --git a/gauge/src/root.zig b/gauge/src/root.zig[0m
+[1mindex 5cc0a10..8ae3d91 100644[0m
+[36m--- a/gauge/src/root.zig[0m
+[36m+++ b/gauge/src/root.zig[0m
+[35m@@ -1,8 +1,12 @@[0m
+ //! Gauge: Unicode text measurement for terminal display.
+ //! Unicode 16.0 | Zig 0.14 | Zero dependencies.
+ 
+[32m+pub const height = @import("text.zig").height;[0m
+[32m+pub const truncateIntoBuf = @import("text.zig").truncateIntoBuf;[0m
+[32m+pub const wrap = @import("text.zig").wrap;[0m
+ pub const width = @import("width.zig").width;
+[31m-pub const truncate = @import("text.zig").truncate;[0m
+ pub const graphemes = @import("grapheme.zig").graphemes;
+
+[1mModified files:[0m
+  gauge/src/root.zig
+  gauge/src/text.zig
+  gauge/bench/bench.zig

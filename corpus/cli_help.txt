@@ -1,0 +1,21 @@
+Usage: atelier [command] [options]
+
+Commands:
+  render <file>              Render a document to the terminal
+  inspect <path>             Show layout tree, constraints, and measured sizes
+  bench gauge                Run text measurement benchmarks
+  plugin list                List installed Atelier plugins
+  theme preview <name>       Preview palette, typography, and border styles
+
+Options:
+  -h, --help                 Show this help text
+  -q, --quiet                Suppress progress output
+  -v, --verbose              Print debug timing and cache information
+      --cols <n>             Override terminal width in columns
+      --no-color             Disable ANSI styling
+      --profile <path>       Write profiling data to a JSON file
+
+Examples:
+  atelier render docs/readme.md --cols 100
+  atelier inspect examples/dashboard.atl --verbose
+  atelier bench gauge --filter emoji

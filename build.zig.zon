@@ -1,0 +1,24 @@
+.{
+    .name = .gauge_bench,
+    .version = "0.0.0",
+    .fingerprint = 0xc8fbbf7942b992fa,
+    .minimum_zig_version = "0.14.0",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "backends",
+        "baselines",
+        "bench.zig",
+        "check-regression.jq",
+        "compare.zig",
+        "corpus",
+        "corpus.zig",
+        "corpus_export.zig",
+        "harnesses",
+    },
+    .dependencies = .{
+        .gauge = .{
+            .path = "../atelier/gauge",
+        },
+    },
+}

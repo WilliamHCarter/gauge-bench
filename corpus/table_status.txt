@@ -1,0 +1,13 @@
+NAME                         KIND        STATUS     WIDTH   PATH
+atelier                      workspace   ✓ ready       7   /repo/atelier
+gauge                        library     ✓ ready       5   /repo/atelier/gauge
+easel                        layout      … pending     5   /repo/atelier/easel
+文档                         docs        ✓ ready       4   /repo/atelier/docs/文档
+테스트                       suite       ✗ failed      6   /repo/atelier/tests/테스트
+emoji-render                 example     👋🏽 ok        12   /repo/atelier/examples/emoji
+very-long-component-name     widget      ! clipped    24   /repo/atelier/src/widgets/very-long-component-name.zig
+
+SUMMARY
+  ready: 4
+  pending: 1
+  failed: 1

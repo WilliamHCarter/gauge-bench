@@ -1,0 +1,6 @@
+[2m2026-05-03T02:41:05Z[0m [32mINFO [0m gauge width cache initialized entries=4096
+[2m2026-05-03T02:41:05Z[0m [34mDEBUG[0m measure text="hello 你好 👋🏽" width=15 graphemes=10
+[2m2026-05-03T02:41:06Z[0m [33mWARN [0m truncating path=/repo/atelier/examples/very/long/path/component.zig cols=40
+[2m2026-05-03T02:41:06Z[0m [31mERROR[0m invalid utf8 at byte=128 input="valid A\xff\xfe truncated"
+[2m2026-05-03T02:41:07Z[0m [32mINFO [0m wrapped paragraph lines=7 max_width=72
+[2m2026-05-03T02:41:07Z[0m [35mTRACE[0m ansi hyperlink=]8;;https://example.com\\docs]8;;\\ visible=docs

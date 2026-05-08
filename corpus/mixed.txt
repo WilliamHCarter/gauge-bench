@@ -1,0 +1,10 @@
+Build ✓ gauge
+Width: hello 你好 👋🏽 world
+Family: 👨‍👩‍👧 occupies one grapheme cluster.
+Flags: 🇺🇸🇫🇷 are regional-indicator pairs.
+Combining: À é ô should not add columns for marks.
+
+Path                 Status   Width
+src/root.zig         ok       12
+src/grapheme.zig     ok       16
+文档/布局.txt         ok       13

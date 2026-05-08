@@ -1,0 +1,26 @@
+backend	uucode
+unicode_version	17.0.0
+ansi_aware_width	false
+ansi_aware_graphemes	false
+ambiguous_width	narrow
+invalid_utf8	replacement
+case	width	raw_graphemes	raw_grapheme_width_sum	expected_divergence
+ascii	357	367	357	none
+cjk	173	95	173	none
+emoji	131	123	131	none
+mixed	303	303	303	none
+ansi_sgr	92	98	92	ansi-awareness
+ansi_osc8	74	76	74	ansi-awareness
+malformed	25	25	25	invalid-utf8-policy
+vs15	22	23	22	none
+crlf	11	13	11	none
+odd_ri	25	24	25	none
+special_emdash	29	27	29	special-emdash-width
+tabs	15	18	15	none
+cli_help	868	889	868	none
+table_status	699	701	699	none
+logs_ansi	566	597	566	ansi-awareness
+git_diff	707	746	707	ansi-awareness
+test_runner	737	754	737	none
+dashboard	961	965	961	none
+hyperlinks	310	326	310	ansi-awareness

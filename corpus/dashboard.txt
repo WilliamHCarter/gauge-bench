@@ -1,0 +1,12 @@
+┌────────────────────────────── Atelier Runtime ──────────────────────────────┐
+│ CPU     ███████████░░░░░░░░░  55%     Jobs       12 active / 4 queued        │
+│ Memory  ████████░░░░░░░░░░░░  41%     Cache      4096 entries / 87% hit      │
+│ Width   ███████████████░░░░░  76%     Unicode    16.0 tables loaded          │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ TASK                         STATUS      OWNER        AGE       WIDTH        │
+│ layout pass                  ✓ done      easel        12ms      80           │
+│ measure "hello 你好 👋🏽"      ✓ done      gauge        02ms      15           │
+│ wrap paragraph               … running   text         31ms      72           │
+│ render 文档 panel             ✓ done      ui           08ms      18           │
+│ inspect 테스트 tree           ! retry     tools        44ms      20           │
+└──────────────────────────────────────────────────────────────────────────────┘

@@ -1,0 +1,12 @@
+# Gauge external comparator result format v1.
+# Columns are tab-separated. One file describes one backend.
+backend	example
+unicode_version	unknown
+ansi_aware_width	false
+ansi_aware_graphemes	false
+ambiguous_width	unknown
+invalid_utf8	unknown
+case	width	raw_graphemes	raw_grapheme_width_sum	expected_divergence
+ascii	357	367	357	none
+cjk	173	95	173	none
+ansi_sgr	98	98	92	ansi-awareness
