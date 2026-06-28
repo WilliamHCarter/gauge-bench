@@ -5,13 +5,12 @@ const corpus = @import("corpus.zig");
 
 const target_bytes_per_case: u64 = 16 * 1024 * 1024;
 const max_wrap_lines: u32 = 1024;
-const run_count: u8 = 5;
+const run_count: u8 = 11;
 
 const OutputMode = enum {
     markdown,
     json,
 };
-
 
 const Operation = enum {
     width,
@@ -62,14 +61,43 @@ const BenchResult = struct {
         return self.samples_ns[run_count / 2];
     }
 
+    fn p75Ns(self: BenchResult) u64 {
+        return self.samples_ns[percentileIndex(75, 100)];
+    }
+
     fn maxNs(self: BenchResult) u64 {
         return self.samples_ns[run_count - 1];
+    }
+
+    fn meanNs(self: BenchResult) f64 {
+        var sum: u128 = 0;
+        for (self.samples_ns) |sample| sum += sample;
+        return @as(f64, @floatFromInt(sum)) / @as(f64, @floatFromInt(run_count));
+    }
+
+    fn madNs(self: BenchResult) u64 {
+        const med = self.medNs();
+        var deviations: [run_count]u64 = undefined;
+        for (self.samples_ns, 0..) |sample, index| {
+            deviations[index] = if (sample >= med) sample - med else med - sample;
+        }
+        std.mem.sort(u64, &deviations, {}, std.sort.asc(u64));
+        return deviations[run_count / 2];
     }
 
     fn nsPerByte(self: BenchResult, elapsed_ns: u64) f64 {
         std.debug.assert(elapsed_ns > 0);
         return @as(f64, @floatFromInt(elapsed_ns)) /
             @as(f64, @floatFromInt(self.totalBytes()));
+    }
+
+    fn meanNsPerByte(self: BenchResult) f64 {
+        return self.meanNs() / @as(f64, @floatFromInt(self.totalBytes()));
+    }
+
+    fn madPct(self: BenchResult) f64 {
+        return @as(f64, @floatFromInt(self.madNs())) * 100.0 /
+            @as(f64, @floatFromInt(self.medNs()));
     }
 
     fn mibPerSecond(self: BenchResult, elapsed_ns: u64) f64 {
@@ -80,6 +108,15 @@ const BenchResult = struct {
         return bytes_per_second / (1024.0 * 1024.0);
     }
 };
+
+fn percentileIndex(comptime numerator: u32, comptime denominator: u32) usize {
+    comptime {
+        std.debug.assert(numerator > 0);
+        std.debug.assert(numerator <= denominator);
+        const rank = (@as(usize, run_count) * numerator + denominator - 1) / denominator;
+        return rank - 1;
+    }
+}
 
 pub fn main() !void {
     const mode = try parseOutputMode();
@@ -135,12 +172,12 @@ fn writeMarkdown(writer: anytype, results: []const BenchResult) !void {
     try writer.print("- Optimize: {s}\n", .{@tagName(builtin.mode)});
     try writer.print("- Runs per case: {d} timed + 1 warmup; samples sorted; median reported as MiB/s\n", .{run_count});
     try writer.print("- Target bytes per core scan case: {d}\n\n", .{target_bytes_per_case});
-    try writer.writeAll("| Operation | Case | Bytes | Iter | min ns/B | med ns/B | max ns/B | MiB/s (med) |\n");
-    try writer.writeAll("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |\n");
+    try writer.writeAll("| Operation | Case | Bytes | Iter | min ns/B | med ns/B | p75 ns/B | max ns/B | mean ns/B | MAD % | MiB/s (med) |\n");
+    try writer.writeAll("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n");
 
     for (results) |result| {
         try writer.print(
-            "| {s} | {s} | {d} | {d} | {d:.3} | {d:.3} | {d:.3} | {d:.1} |\n",
+            "| {s} | {s} | {d} | {d} | {d:.3} | {d:.3} | {d:.3} | {d:.3} | {d:.3} | {d:.2} | {d:.1} |\n",
             .{
                 result.operation.name(),
                 result.case_name,
@@ -148,7 +185,10 @@ fn writeMarkdown(writer: anytype, results: []const BenchResult) !void {
                 result.iterations,
                 result.nsPerByte(result.minNs()),
                 result.nsPerByte(result.medNs()),
+                result.nsPerByte(result.p75Ns()),
                 result.nsPerByte(result.maxNs()),
+                result.meanNsPerByte(),
+                result.madPct(),
                 result.mibPerSecond(result.medNs()),
             },
         );
@@ -170,7 +210,7 @@ fn writeJson(writer: anytype, results: []const BenchResult) !void {
     for (results, 0..) |result, index| {
         if (index != 0) try writer.writeByte(',');
         try writer.print(
-            "{{\"operation\":\"{s}\",\"case\":\"{s}\",\"bytes\":{d},\"iterations\":{d},\"min_ns\":{d},\"med_ns\":{d},\"max_ns\":{d},\"min_ns_per_byte\":{d:.6},\"med_ns_per_byte\":{d:.6},\"max_ns_per_byte\":{d:.6},\"mib_per_second_med\":{d:.6},\"checksum\":{d}}}",
+            "{{\"operation\":\"{s}\",\"case\":\"{s}\",\"bytes\":{d},\"iterations\":{d},\"min_ns\":{d},\"med_ns\":{d},\"p75_ns\":{d},\"max_ns\":{d},\"mean_ns\":{d:.3},\"mad_ns\":{d},\"min_ns_per_byte\":{d:.6},\"med_ns_per_byte\":{d:.6},\"p75_ns_per_byte\":{d:.6},\"max_ns_per_byte\":{d:.6},\"mean_ns_per_byte\":{d:.6},\"mad_pct\":{d:.6},\"mib_per_second_med\":{d:.6},\"samples_ns\":[",
             .{
                 result.operation.name(),
                 result.case_name,
@@ -178,14 +218,24 @@ fn writeJson(writer: anytype, results: []const BenchResult) !void {
                 result.iterations,
                 result.minNs(),
                 result.medNs(),
+                result.p75Ns(),
                 result.maxNs(),
+                result.meanNs(),
+                result.madNs(),
                 result.nsPerByte(result.minNs()),
                 result.nsPerByte(result.medNs()),
+                result.nsPerByte(result.p75Ns()),
                 result.nsPerByte(result.maxNs()),
+                result.meanNsPerByte(),
+                result.madPct(),
                 result.mibPerSecond(result.medNs()),
-                result.checksum,
             },
         );
+        for (result.samples_ns, 0..) |sample, sample_index| {
+            if (sample_index != 0) try writer.writeByte(',');
+            try writer.print("{d}", .{sample});
+        }
+        try writer.print("],\"checksum\":{d}}}", .{result.checksum});
     }
     try writer.writeAll("]}\n");
 }

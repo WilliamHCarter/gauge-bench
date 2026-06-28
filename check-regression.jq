@@ -36,7 +36,11 @@ def result_index:
                 case: $current_result.case,
                 baseline_ns_per_byte: $baseline_ns_per_byte,
                 current_ns_per_byte: $current_ns_per_byte,
-                ratio: $ratio
+                ratio: $ratio,
+                baseline_p75_ns_per_byte: $baseline_result.p75_ns_per_byte,
+                current_p75_ns_per_byte: $current_result.p75_ns_per_byte,
+                baseline_mad_pct: $baseline_result.mad_pct,
+                current_mad_pct: $current_result.mad_pct
               }
             ]
           else
